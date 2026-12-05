@@ -1,0 +1,17 @@
+{
+	// See https://code.visualstudio.com/docs/configure/settings#_settings-json-file
+	// for the documentation about the settings.json format
+	// https://code.visualstudio.com/docs/editor/variables-reference
+
+	// silence cmake extension at startup
+	//"cmake.configureOnStart": false,
+	"cmake.configureOnOpen": false,
+
+	"terminal.integrated.defaultProfile.linux": "bash",
+	"terminal.integrated.profiles.linux": {
+		"bash": {
+			"path": "bash",
+			"env": { "PATH": "${env:PATH}:${workspaceFolder}/.pio/core/penv/bin" }
+		}
+	}
+}

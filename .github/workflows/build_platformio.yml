@@ -1,0 +1,68 @@
+name: Build using PlatformIO
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list-envs:
+    runs-on: ubuntu-latest
+    outputs:
+      envs: ${{ steps.envs.outputs.envs }}
+    steps:
+      - uses: actions/checkout@v4
+
+        # read all environments starting with '[env:' except native from platformio.ini
+      - name: Read environments from platformio.ini
+        id: envs
+        run: |
+          envs=$(grep -oP '^\[env:(?!native\])\K[^<]+(?=\])' platformio.ini | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          echo "envs=$envs" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: list-envs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: ${{ fromJSON(needs.list-envs.outputs.envs) }}
+    env:
+      PIO_ENV: ${{ matrix.env }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          path: |
+            ~/.cache/pip
+          key: ${{ runner.os }}-pio
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install PlatformIO Core
+        run: pip install --upgrade platformio
+
+      - name: Build environment
+        run: pio run -e "$PIO_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.env }}.bin
+          path: .pio/build/${{ matrix.env }}/firmware.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.env }}.elf
+          path: .pio/build/${{ matrix.env }}/firmware.elf
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.env }}.map
+          path: .pio/build/${{ matrix.env }}/firmware.map
+          if-no-files-found: error
