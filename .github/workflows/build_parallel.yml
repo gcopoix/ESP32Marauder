@@ -206,7 +206,11 @@ jobs:
           path: CustomAdafruit_MAX1704X
 
       - name: Install Adafruit_TCA8418
-        run: cp -r libraries/Adafruit_TCA8418 CustomAdafruit_TCA8418
+        uses: actions/checkout@v2
+        with:
+          repository: adafruit/Adafruit_TCA8418
+          ref: 1.0.2
+          path: CustomAdafruit_TCA8418
 
       - name: Show Libraries
         run: |
