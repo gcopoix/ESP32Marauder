@@ -66,3 +66,23 @@ jobs:
           name: ${{ matrix.env }}.map
           path: .pio/build/${{ matrix.env }}/firmware.map
           if-no-files-found: error
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          path: |
+            ~/.cache/pip
+          key: ${{ runner.os }}-pio
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install PlatformIO Core
+        run: pip install --upgrade platformio
+
+      - name: Test environment
+        run: pio test -e "native"
