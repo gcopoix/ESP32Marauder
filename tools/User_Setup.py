@@ -19,7 +19,7 @@ variants = [
     { 'name': 'Marauder_v7',                     'flag': 'MARAUDER_V7',               'tft_file': 'User_Setup_dual_nrf24.h'               },
     { 'name': 'Marauder_CYD_2432S028',           'flag': 'MARAUDER_CYD_MICRO',        'tft_file': 'User_Setup_cyd_micro.h'                },
     { 'name': 'Marauder_CYD_2432S024_GUITION',   'flag': 'MARAUDER_CYD_GUITION',      'tft_file': 'User_Setup_cyd_guition.h'              },
-   #{ 'name': 'Marauder_CYD_2432W328C_GUITION',  'flag': 'MARAUDER_CYD_GUITION_W',    'tft_file': 'User_Setup_cyd_guition_w.h'            },
+    { 'name': 'Marauder_CYD_2432W328C_GUITION',  'flag': 'MARAUDER_CYD_GUITION_W',    'tft_file': 'User_Setup_cyd_guition_w.h'            },
     { 'name': 'Marauder_CYD_2432S028_2USB',      'flag': 'MARAUDER_CYD_2USB',         'tft_file': 'User_Setup_cyd_2usb.h'                 },
     { 'name': 'Marauder_CYD_3_5inch',            'flag': 'MARAUDER_CYD_3_5_INCH',     'tft_file': 'User_Setup_cyd_3_5_inch.h'             },
 
